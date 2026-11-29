@@ -1,7 +1,7 @@
 # 5b3ds
 
 HTML5 *BFDIA 5b* running on a 3DS via QuickJS-ng, with a native Canvas-2D (plutovg + citro2d).
-This repo was reconstructed from a compiled `5b3ds_2.3dsx` build.
+This repo was reconstructed from a compiled `5b3ds.3dsx` build.
 
 ## What was recovered, exactly
 | path | status |
