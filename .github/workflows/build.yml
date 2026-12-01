@@ -1,0 +1,44 @@
+name: Build 5b3ds
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    # Official devkitPro image: devkitARM, libctru and dkp-pacman preinstalled.
+    container: devkitpro/devkitarm:latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install 3DS libraries
+        run: |
+          dkp-pacman -Syu --noconfirm
+          dkp-pacman -S --noconfirm --needed 3ds-dev 3ds-citro2d 3ds-citro3d
+          apt-get update && apt-get install -y --no-install-recommends git python3 python3-pil make
+
+      - name: Fetch third-party sources (quickjs-ng, plutovg)
+        run: make deps
+
+      - name: Build
+        run: make -j$(nproc)
+
+      - name: Upload 3DSX
+        uses: actions/upload-artifact@v4
+        with:
+          name: 5b3ds
+          path: |
+            5b3ds.3dsx
+            5b3ds.smdh
+          if-no-files-found: error
+
+      - name: Attach to release (on tag)
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: 5b3ds.3dsx
