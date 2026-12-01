@@ -1,0 +1,8 @@
+# Keep Unix line endings so shell scripts and the Makefile work on every machine / in CI.
+* text=auto
+*.sh text eol=lf
+Makefile text eol=lf
+*.yml text eol=lf
+*.tex binary
+*.png binary
+*.ttf binary
