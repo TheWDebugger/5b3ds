@@ -26,7 +26,7 @@ jobs:
       - name: Desktop smoke test (boots the real game, renders frames)
         run: |
           apt-get install -y --no-install-recommends gcc libc6-dev
-          tools/host_test.sh 120 build/host/ci 5:c:480,270 100:s
+          sh tools/host_test.sh 120 build/host/ci 5:c:480,270 100:s
 
       - name: Build
         run: make -j$(nproc)
