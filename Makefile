@@ -1,8 +1,8 @@
 #---------------------------------------------------------------------------------
-# 5b3ds -- HTML5 BFDIA 5b on QuickJS-ng + plutovg + citro2d for Nintendo 3DS
+# 5b3ds -- HTML5 BFDIA 5b on QuickJS-ng + plutovg (software canvas) for Nintendo 3DS
 #
 #   make deps      fetch third_party/quickjs and third_party/plutovg (pinned)
-#   make           build 5b3ds.3dsx   (needs devkitPro: devkitARM, libctru, citro2d, citro3d)
+#   make           build 5b3ds.3dsx   (needs devkitPro: devkitARM + libctru)
 #   make assets    regenerate romfs/assets/*.tex from assets_src/*.png
 #   make clean
 #---------------------------------------------------------------------------------
@@ -38,7 +38,7 @@ INCLUDES    := include source third_party/quickjs third_party/plutovg/include th
 ROMFS       := romfs
 
 APP_TITLE       := BFDIA 5b
-APP_DESCRIPTION := HTML5 port on QuickJS + citro2d
+APP_DESCRIPTION := HTML5 port on QuickJS + plutovg
 APP_AUTHOR      := 5b3ds
 ICON            := icon.png
 
@@ -58,7 +58,7 @@ CXXFLAGS := $(CFLAGS) -fno-rtti -fno-exceptions -std=gnu++17
 ASFLAGS  := -g $(ARCH)
 LDFLAGS   = -specs=3dsx.specs -g $(ARCH) -Wl,-Map,$(notdir $*.map) -Wl,--gc-sections
 
-LIBS    := -lcitro2d -lcitro3d -lctru -lm
+LIBS    := -lctru -lm
 LIBDIRS := $(PORTLIBS) $(CTRULIB)
 
 #---------------------------------------------------------------------------------
