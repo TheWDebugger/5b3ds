@@ -16,14 +16,17 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Install 3DS libraries
-        run: |
-          dkp-pacman -Syu --noconfirm
-          dkp-pacman -S --noconfirm --needed 3ds-dev 3ds-citro2d 3ds-citro3d
-          apt-get update && apt-get install -y --no-install-recommends git python3 python3-pil make
+      # devkitARM, libctru and the rest of 3ds-dev are already in the container image.
+      - name: Install helper tools
+        run: apt-get update && apt-get install -y --no-install-recommends git python3 python3-pil make
 
       - name: Fetch third-party sources (quickjs-ng, plutovg)
         run: make deps
+
+      - name: Desktop smoke test (boots the real game, renders frames)
+        run: |
+          apt-get install -y --no-install-recommends gcc libc6-dev
+          tools/host_test.sh 120 build/host/ci 5:c:480,270 100:s
 
       - name: Build
         run: make -j$(nproc)
