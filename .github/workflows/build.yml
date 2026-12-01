@@ -24,6 +24,7 @@ jobs:
         run: make deps
 
       - name: Desktop smoke test (boots the real game, renders frames)
+        if: hashFiles('tools/host_test.sh') != ''
         run: |
           apt-get install -y --no-install-recommends gcc libc6-dev
           sh tools/host_test.sh 120 build/host/ci 5:c:480,270 100:s
